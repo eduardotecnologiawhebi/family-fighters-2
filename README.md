@@ -12,6 +12,7 @@ Jogo de luta da família para navegador, sem instalação. Evolução do Family 
 - **Piti psicóloga e vegana:** deita o adversário no divã, bate com um brócolis gigante e o gato encerra a sessão.
 - **Hanako, a tia dos gatos:** chacoalha o petisco e solta uma gataria, que depois dorme em cima do adversário.
 - **Miharu, a ariana cri-cri:** três broncas voadoras e uma marrada de carneiro. E no final... ela é rica.
+- **Matheus e o chihuahua branco:** imprime em 3D um exército de chihuahuas de plástico.
 - **Marcelo pescador:** no Superanzol ele lança a vara, fisga e puxa o adversário. Se errar, pesca só uma sardinha.
 - **Neusa faixa preta:** cumprimento, pose da garça, golpe com KIAI! e tábua quebrada na vitória.
 - **Cachorrinha do Marquinho:** acompanha a luta, corre no Superlatido Sônico e comemora com ele.
@@ -65,7 +66,7 @@ As artes foram geradas a partir de fotos da família; `assets/matheus-vitoria.we
 18. **Ajudante surpresa.** Personagem especial de homenagem e apoio, revelado somente quando alguém aciona Ajuda. Não ataca, não recebe dano nem é derrotado. Protege e recupera vida uma vez por rodada.
 
 19. Cau — Chuva de Cupcakes.
-20. Matheus — Ataque Wi-Fi. Ao vencer a partida, aparece sua foto com a comemoração exclusiva **CHAMA!**.
+20. Matheus — Exército de Chihuahuas 3D. Ao vencer a partida, aparece sua foto com a comemoração exclusiva **CHAMA!**.
 21. Marcelo — Superanzol.
 22. Luana — Olhar Hipnótico.
 

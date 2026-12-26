@@ -19,7 +19,7 @@ window.FF_DATA = {
     {id:16,name:"Yo",alias:"Mestre da Sabedoria",desc:"Camiseta verde",power:"Campeonato de Pesca",kind:"shield",color:"#60e6bc",icon:"🏆",force:76,speed:70,guard:99,sprite:[4,269,10,526,877]},
     {id:17,name:"Gordinho",alias:"Mestre do Improviso",desc:"Camiseta azul-clara e barba",power:"Chinelada Voadora",kind:"projectile",color:"#ffca65",icon:"🩴",force:93,speed:69,guard:84,sprite:[4,952,26,553,861]},
     {id:19,name:"Cau",alias:"Rainha das Esferas",desc:"Óculos escuros, camiseta cinza",power:"Chuva de Cupcakes",kind:"projectile",color:"#ff9dbd",icon:"🧁",force:84,speed:83,guard:78,sprite:[5,102,14,378,710]},
-    {id:20,name:"Matheus",alias:"Mestre do Sinal",desc:"Boné preto e camiseta verde",power:"Ataque Wi-Fi",kind:"freeze",effectLabel:"SEM SINAL!",projectileSpeed:690,color:"#60e5be",icon:"📶",force:81,speed:91,guard:74,sprite:[5,610,4,405,720]},
+    {id:20,name:"Matheus",alias:"Mestre do Sinal",desc:"Boné preto e camiseta verde",power:"Exército de Chihuahuas 3D",kind:"freeze",effectLabel:"SEM SINAL!",projectileSpeed:690,color:"#60e5be",icon:"🐕",force:81,speed:91,guard:74,sprite:[5,610,4,405,720]},
     {id:21,name:"Marcelo",alias:"Pescador Imbatível",desc:"Camiseta esportiva com laranja",power:"Superanzol",kind:"hook",color:"#ffaf58",icon:"🎣",force:88,speed:75,guard:85,sprite:[5,1141,7,432,717]},
     {id:22,name:"Luana",alias:"Mestra da Hipnose",desc:"Óculos e jaqueta rosa",power:"Olhar Hipnótico",kind:"freeze",effectLabel:"HIPNOTIZOU!",projectileSpeed:510,color:"#eb8ffc",icon:"🌀",force:75,speed:88,guard:82,sprite:[5,1715,14,377,710]}
   ],
