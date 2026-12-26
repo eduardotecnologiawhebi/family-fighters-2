@@ -3,7 +3,7 @@
 Jogo de luta da família para navegador, sem instalação. Evolução do Family Fighters 3.5.
 
 ## Novidades
-- **Poses novas** para Claudio, Bia, Isabella, Ryan, Batchan e Gordinho (24 a 32 cada, 160 no total). Os outros lutadores ainda usam as 3 imagens da versão anterior.
+- **Poses novas** para Claudio, Bia, Isabella, Márcio, Hanako, Thata, Ryan, Lucila, Batchan, Xande e Gordinho (24 a 32 cada, 280 no total). Os outros lutadores ainda usam as 3 imagens da versão anterior.
 - Combo de 3 golpes com gancho, rasteira, voadora e arremesso; queda, quique e levantada.
 - Pausa no impacto, câmera com zoom, faíscas, poeira, rastros e sons novos.
 - Cenário vivo: fogo, fumaça, luzes e pétalas.
@@ -50,7 +50,7 @@ As artes foram geradas a partir de fotos da família; `assets/matheus-vitoria.we
 17. Gordinho — Onda da Gambiarra.
 18. **Ajudante surpresa.** Personagem especial de homenagem e apoio, revelado somente quando alguém aciona Ajuda. Não ataca, não recebe dano nem é derrotado. Protege e recupera vida uma vez por rodada.
 
-19. Cai — Esferas Explosivas.
+19. Cau — Esferas Explosivas.
 20. Matheus — Ataque Wi-Fi. Ao vencer a partida, aparece sua foto com a comemoração exclusiva **CHAMA!**.
 21. Marcelo — Superanzol.
 22. Luana — Olhar Hipnótico.

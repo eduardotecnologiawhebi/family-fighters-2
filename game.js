@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id), data=window.FF_DATA, roster=data.fighters;
 const W=1280,H=720,GROUND=630,clamp=(n,min,max)=>Math.max(min,Math.min(max,n)),rand=(a,b)=>a+Math.random()*(b-a);
-let names={};try{names=JSON.parse(localStorage.getItem('ff-names-v1')||'{}')||{}}catch(e){}
+let names={};try{names=JSON.parse(localStorage.getItem('ff-names-v1')||'{}')||{};if(names[19]==='Cai')delete names[19]}catch(e){}
 const displayName=f=>names[f.id]?.trim()||f.name||f.alias;
 const atlas={},attackAtlas={},kickAtlas={},img=(src)=>{const i=new Image();i.src=src;return i};
 for(let n=1;n<=Math.max(...roster.map(f=>f.sprite[0]));n++){atlas[n]=img('assets/pose-0'+n+'.webp');if(Object.keys(data.attackSprites).length)attackAtlas[n]=img('assets/attack-0'+n+'.webp');if(Object.keys(data.kickSprites||{}).length)kickAtlas[n]=img('assets/kick-0'+n+'.webp')}
@@ -169,7 +169,7 @@ function startRound(round,wins){
  $('roundText').textContent='ROUND '+state.round; $('pauseOverlay').classList.remove('matheus-win');paused=false;$('pauseOverlay').hidden=true;$('pauseBtn').textContent='Ⅱ Pausar';keys.clear();pressed.clear();updateSimpleStatus();sfx('ready');
  if(playing)playMusic(round===1||musicForState()==='batchan');
 }
-function startMatch(){selected.forEach(i=>loadAnim(roster[i].id));scheme=$('controlMode').value==='classic'?'classic':'simple';soundReady();$('selection').hidden=true;$('battle').hidden=false;document.body.classList.add('in-battle');$('classicControls').hidden=scheme==='simple';$('p2Touch').hidden=mode==='solo'||scheme==='simple';$('simpleControls').hidden=scheme!=='simple';$('simpleP2').hidden=mode==='solo';document.body.classList.toggle('simple-battle',scheme==='simple');document.body.classList.toggle('duo-battle',mode==='duo');$('simpleName1').textContent='P1 · '+displayName(roster[selected[0]]);$('simpleName2').textContent='P2 · '+displayName(roster[selected[1]]);playing=true;startRound(1,[0,0]);previous=0;canvas.focus({preventScroll:true});if(!raf)raf=requestAnimationFrame(loop)}
+function startMatch(){selected.forEach(i=>loadAnim(roster[i].id));if(selected.some(i=>roster[i].id===1)&&selected.some(i=>roster[i].id===8))loadAnim(10);scheme=$('controlMode').value==='classic'?'classic':'simple';soundReady();$('selection').hidden=true;$('battle').hidden=false;document.body.classList.add('in-battle');$('classicControls').hidden=scheme==='simple';$('p2Touch').hidden=mode==='solo'||scheme==='simple';$('simpleControls').hidden=scheme!=='simple';$('simpleP2').hidden=mode==='solo';document.body.classList.toggle('simple-battle',scheme==='simple');document.body.classList.toggle('duo-battle',mode==='duo');$('simpleName1').textContent='P1 · '+displayName(roster[selected[0]]);$('simpleName2').textContent='P2 · '+displayName(roster[selected[1]]);playing=true;startRound(1,[0,0]);previous=0;canvas.focus({preventScroll:true});if(!raf)raf=requestAnimationFrame(loop)}
 function backToSelect(){stopSceneSpeech();$('pauseOverlay').classList.remove('matheus-win');playing=false;paused=false;stopMusic();keys.clear();pressed.clear();$('battle').hidden=true;$('selection').hidden=false;document.body.classList.remove('in-battle');document.body.classList.remove('simple-battle');document.body.classList.remove('duo-battle');$('pauseOverlay').hidden=true;updateSelection()}
 function pauseGame(){if(!playing||state.phase==='finished')return;paused=!paused;$('pauseOverlay').hidden=!paused;$('pauseBtn').textContent=paused?'▶ Voltar':'Ⅱ Pausar';if(paused){keys.clear();pressed.clear();stopMusic();stopSceneSpeech();$('overlayTitle').textContent='Pausa';$('overlayMessage').textContent='A luta está pausada.';$('resumeBtn').hidden=false;$('resumeBtn').textContent='Continuar'}else{playMusic();previous=0;canvas.focus({preventScroll:true})}}
 $('startBtn').onclick=startMatch;$('backBtn').onclick=$('chooseBtn').onclick=backToSelect;$('pauseBtn').onclick=pauseGame;$('resumeBtn').onclick=()=>{if(paused)pauseGame()};$('rematchBtn').onclick=()=>{startRound(1,[0,0]);canvas.focus({preventScroll:true})};
@@ -682,7 +682,7 @@ function drawMomVictory(d,t){
  if(!drawPose(ctx,1,cp,cx,612-Math.sin(f.fly*Math.PI)*90,395,1,{breath:cp==='win'?t:undefined}))actor(claudio,cx,cy,395,1,false,-f.fly*1.42);
  if(!drawPose(ctx,8,t>3.4?'win':rp,rx,612-Math.sin(f.fall*Math.PI)*60,385,-1))actor(ryan,rx,ry,372,-1,false,1.30*f.fall);
  const mx=1370-(1370-595)*f.arrival-100*f.lunge;
- if(f.lucilaVisible)actor(lucila,mx,422,402,-1,f.punch,-.10*f.lunge);
+ if(f.lucilaVisible&&!drawPose(ctx,10,f.punch?'punch1':f.arrival<1?['walk1','walk2','walk3','walk4'][Math.floor(t*8)%4]:t<2.95?'windup':t<5.35?'nono':'win',mx,618,400,-1))actor(lucila,mx,422,402,-1,f.punch,-.10*f.lunge);
  // Names/lines are outside the faces and work even on muted devices.
  if(f.calling){
   ctx.save();ctx.fillStyle='#fff1d4';roundRect(ctx,740,180,390,103,22);ctx.fill();ctx.beginPath();ctx.moveTo(950,282);ctx.lineTo(982,322);ctx.lineTo(1013,282);ctx.fill();
