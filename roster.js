@@ -6,7 +6,7 @@ window.FF_DATA = {
     {id:3,name:"Isabella",alias:"Hacker Suprema",desc:"Blusa azul e óculos",power:"Matilha Furiosa",kind:"freeze",color:"#65ddff",icon:"🐾",force:72,speed:89,guard:68,sprite:[1,802,32,389,757]},
     {id:4,name:"Márcio",alias:"Samurai do Sossego",desc:"Boné e óculos escuros",power:"Empinada Turbo",kind:"projectile",color:"#459aff",icon:"🏍",force:85,speed:71,guard:88,sprite:[1,1200,12,360,777]},
     {id:5,name:"Hanako",alias:"Chefona Final",desc:"Blusa marinho e colar",power:"Ataque da Gataria",kind:"burst",color:"#ffe198",icon:"🐈",force:84,speed:66,guard:96,sprite:[1,1599,29,345,764]},
-    {id:6,name:"Thata",alias:"Rainha do Aniversário",desc:"Conjunto azul-claro",power:"Explosão de Bolo",kind:"projectile",color:"#ff9aba",icon:"🎂",force:75,speed:85,guard:70,sprite:[2,22,34,332,812]},
+    {id:6,name:"Thata",alias:"Delicada Até Irritar",desc:"Conjunto azul-claro",power:"Delicada... Só Que Não!",kind:"projectile",color:"#ff9aba",icon:"🎀",force:75,speed:85,guard:70,sprite:[2,22,34,332,812]},
     {id:7,name:"Miharu",alias:"Mestra das Flores",desc:"Blusa florida e saia cinza",power:"Sermão da Ariana",kind:"burst",color:"#ff9bdf",icon:"♈",force:76,speed:74,guard:89,sprite:[2,383,48,302,804]},
     {id:8,name:"Ryan",alias:"Ninja das Sombras",desc:"Rapaz de regata preta",power:"Prancha Ninja",kind:"dash",color:"#a09bff",icon:"💪",force:76,speed:98,guard:65,sprite:[2,714,20,364,835]},
     {id:9,name:"Lu",alias:"Mestra das Ondas",desc:"Vestido azul",power:"Arranca-Dente",kind:"projectile",color:"#5de3ff",icon:"🦷",force:86,speed:70,guard:86,sprite:[2,1109,37,304,817]},
@@ -21,7 +21,7 @@ window.FF_DATA = {
     {id:19,name:"Cau",alias:"Rainha das Esferas",desc:"Óculos escuros, camiseta cinza",power:"Chuva de Cupcakes",kind:"projectile",color:"#ff9dbd",icon:"🧁",force:84,speed:83,guard:78,sprite:[5,102,14,378,710]},
     {id:20,name:"Matheus",alias:"Mestre do Sinal",desc:"Boné preto e camiseta verde",power:"Exército de Chihuahuas 3D",kind:"freeze",effectLabel:"SEM SINAL!",projectileSpeed:690,color:"#60e5be",icon:"🐕",force:81,speed:91,guard:74,sprite:[5,610,4,405,720]},
     {id:21,name:"Marcelo",alias:"Pescador Imbatível",desc:"Camiseta esportiva com laranja",power:"Superanzol",kind:"hook",color:"#ffaf58",icon:"🎣",force:88,speed:75,guard:85,sprite:[5,1141,7,432,717]},
-    {id:22,name:"Luana",alias:"Mestra da Hipnose",desc:"Óculos e jaqueta rosa",power:"Olhar Hipnótico",kind:"freeze",effectLabel:"HIPNOTIZOU!",projectileSpeed:510,color:"#eb8ffc",icon:"🌀",force:75,speed:88,guard:82,sprite:[5,1715,14,377,710]}
+    {id:22,name:"Luana",alias:"Rainha do Hidratante",desc:"Óculos e jaqueta rosa",power:"Chilique Hidratante",kind:"freeze",effectLabel:"HIPNOTIZOU!",projectileSpeed:510,color:"#eb8ffc",icon:"🧴",force:75,speed:88,guard:82,sprite:[5,1715,14,377,710]}
   ],
   guardian:{id:18,name:"Setsuo",alias:"Guardião da Família",power:"Força da Família",message:"Quem amamos permanece sempre conosco."},
   dog:{name:"Mascote",sprite:[3,355,432,134,278]},

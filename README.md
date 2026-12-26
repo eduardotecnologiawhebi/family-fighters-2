@@ -13,6 +13,8 @@ Jogo de luta da família para navegador, sem instalação. Evolução do Family 
 - **Hanako, a tia dos gatos:** chacoalha o petisco e solta uma gataria, que depois dorme em cima do adversário.
 - **Miharu, a ariana cri-cri:** três broncas voadoras e uma marrada de carneiro. E no final... ela é rica.
 - **Matheus e o chihuahua branco:** imprime em 3D um exército de chihuahuas de plástico.
+- **Thata, a delicada:** toma chá, cheira flor... até se irritar e virar a Thatona, gigante e educadíssima.
+- **Luana do hidratante:** a pele resseca, ela dá um chilique e esguicha creme até o adversário escorregar.
 - **Marcelo pescador:** no Superanzol ele lança a vara, fisga e puxa o adversário. Se errar, pesca só uma sardinha.
 - **Neusa faixa preta:** cumprimento, pose da garça, golpe com KIAI! e tábua quebrada na vitória.
 - **Cachorrinha do Marquinho:** acompanha a luta, corre no Superlatido Sônico e comemora com ele.
@@ -51,7 +53,7 @@ As artes foram geradas a partir de fotos da família; `assets/matheus-vitoria.we
 3. Isabella — Matilha Furiosa.
 4. Márcio — Empinada Turbo.
 5. Hanako — Ataque da Gataria.
-6. Thata — Explosão de Bolo.
+6. Thata — Delicada... Só Que Não!.
 7. Miharu — Sermão da Ariana.
 8. Ryan — Prancha Ninja.
 9. Lu — Arranca-Dente.
@@ -68,5 +70,5 @@ As artes foram geradas a partir de fotos da família; `assets/matheus-vitoria.we
 19. Cau — Chuva de Cupcakes.
 20. Matheus — Exército de Chihuahuas 3D. Ao vencer a partida, aparece sua foto com a comemoração exclusiva **CHAMA!**.
 21. Marcelo — Superanzol.
-22. Luana — Olhar Hipnótico.
+22. Luana — Chilique Hidratante.
 
