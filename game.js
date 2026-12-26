@@ -149,7 +149,7 @@ function menuLoop(t){
 function updateSelection(){
  Array.from($('roster').children).forEach((b,i)=>{b.classList.toggle('selected1',selected[0]===i);b.classList.toggle('selected2',selected[1]===i);b.querySelector('.tag')?.remove();if(selected.includes(i)){const s=document.createElement('span');s.className='tag';s.textContent=selected[0]===i?'P1':mode==='solo'?'CPU':'P2';b.append(s)}});
  $('selectHint').textContent=pick===0?'Selecione o jogador 1':mode==='solo'?'Selecione o adversário':'Selecione o jogador 2';$('switchPick').textContent=pick===0?'Escolher adversário ↔':'Escolher jogador 1 ↔';
- for(let i=0;i<2;i++){const f=roster[selected[i]],n=i+1;loadAnim(f.id);if(heroId[i]!==f.id){heroId[i]=f.id;heroT[i]=0}drawHero(i);$('number'+n).textContent=String(f.id).padStart(2,'0');$('name'+n).textContent=displayName(f);$('class'+n).textContent=f.alias;$('power'+n).textContent=f.power;
+ for(let i=0;i<2;i++){const f=roster[selected[i]],n=i+1;loadAnim(f.id);if(f.id===3||f.id===11)loadAnim('dog');if(f.id===3)loadAnim('pin');if(heroId[i]!==f.id){heroId[i]=f.id;heroT[i]=0}drawHero(i);$('number'+n).textContent=String(f.id).padStart(2,'0');$('name'+n).textContent=displayName(f);$('class'+n).textContent=f.alias;$('power'+n).textContent=f.power;
  const s=$('stats'+n);s.replaceChildren();[['Força',f.force],['Velocidade',f.speed],['Defesa',f.guard]].forEach(([label,value])=>{const d=document.createElement('div');d.className='stat';d.innerHTML='<span>'+label+'</span><div class="stat-bar"><b style="width:'+value+'%"></b></div>';s.append(d)});
  }
 }
@@ -617,7 +617,7 @@ function update(dt){
  if(state.hitstop>0){state.hitstop-=real;state.shake=Math.max(0,state.shake-dt*20);return}   // pausa no impacto
  if(state.slow>0){state.slow-=real;dt*=.34}
  state.shake=Math.max(0,state.shake-dt*40);state.flash=Math.max(0,state.flash-dt);
- if(state.phase==='intro'){state.intro-=dt;if(state.intro<=0){state.phase='fight';playMusic();}animateAll(dt);return}
+ if(state.phase==='intro'){if((state.hold=(state.hold||0)+real)<5&&state.players.some(p=>ANIM[p.data.id]&&!animOf(p.data.id))){animateAll(dt);return}state.intro-=dt;if(state.intro<=0){state.phase='fight';playMusic();}animateAll(dt);return}
  if(state.phase==='revive')updateRevive(dt);
  else if(state.phase==='ko')updateKO(dt);
  if(state.phase==='fight'){
