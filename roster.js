@@ -7,7 +7,7 @@ window.FF_DATA = {
     {id:4,name:"Márcio",alias:"Samurai do Sossego",desc:"Boné e óculos escuros",power:"Empinada Turbo",kind:"projectile",color:"#459aff",icon:"🏍",force:85,speed:71,guard:88,sprite:[1,1200,12,360,777]},
     {id:5,name:"Hanako",alias:"Chefona Final",desc:"Blusa marinho e colar",power:"Ataque da Gataria",kind:"burst",color:"#ffe198",icon:"🐈",force:84,speed:66,guard:96,sprite:[1,1599,29,345,764]},
     {id:6,name:"Thata",alias:"Rainha do Aniversário",desc:"Conjunto azul-claro",power:"Explosão de Bolo",kind:"projectile",color:"#ff9aba",icon:"🎂",force:75,speed:85,guard:70,sprite:[2,22,34,332,812]},
-    {id:7,name:"Miharu",alias:"Mestra das Flores",desc:"Blusa florida e saia cinza",power:"Furacão de Flores",kind:"burst",color:"#ff9bdf",icon:"🌸",force:76,speed:74,guard:89,sprite:[2,383,48,302,804]},
+    {id:7,name:"Miharu",alias:"Mestra das Flores",desc:"Blusa florida e saia cinza",power:"Sermão da Ariana",kind:"burst",color:"#ff9bdf",icon:"♈",force:76,speed:74,guard:89,sprite:[2,383,48,302,804]},
     {id:8,name:"Ryan",alias:"Ninja das Sombras",desc:"Rapaz de regata preta",power:"Prancha Ninja",kind:"dash",color:"#a09bff",icon:"💪",force:76,speed:98,guard:65,sprite:[2,714,20,364,835]},
     {id:9,name:"Lu",alias:"Mestra das Ondas",desc:"Vestido azul",power:"Arranca-Dente",kind:"projectile",color:"#5de3ff",icon:"🦷",force:86,speed:70,guard:86,sprite:[2,1109,37,304,817]},
     {id:10,name:"Lucila",alias:"Dama do Tornado",desc:"Vestido longo estampado",power:"Martelo da Justiça",kind:"burst",color:"#dddcff",icon:"⚖",force:83,speed:74,guard:88,sprite:[2,1457,38,371,804]},

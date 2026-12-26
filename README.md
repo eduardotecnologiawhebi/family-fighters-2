@@ -11,6 +11,7 @@ Jogo de luta da família para navegador, sem instalação. Evolução do Family 
 - **Yo pescador competitivo:** põe o chapéu, fisga um tucunaré gigante, joga no adversário e ainda mede o peixe.
 - **Piti psicóloga e vegana:** deita o adversário no divã, bate com um brócolis gigante e o gato encerra a sessão.
 - **Hanako, a tia dos gatos:** chacoalha o petisco e solta uma gataria, que depois dorme em cima do adversário.
+- **Miharu, a ariana cri-cri:** três broncas voadoras e uma marrada de carneiro. E no final... ela é rica.
 - **Marcelo pescador:** no Superanzol ele lança a vara, fisga e puxa o adversário. Se errar, pesca só uma sardinha.
 - **Neusa faixa preta:** cumprimento, pose da garça, golpe com KIAI! e tábua quebrada na vitória.
 - **Cachorrinha do Marquinho:** acompanha a luta, corre no Superlatido Sônico e comemora com ele.
@@ -50,7 +51,7 @@ As artes foram geradas a partir de fotos da família; `assets/matheus-vitoria.we
 4. Márcio — Empinada Turbo.
 5. Hanako — Ataque da Gataria.
 6. Thata — Explosão de Bolo.
-7. Miharu — Furacão de Flores.
+7. Miharu — Sermão da Ariana.
 8. Ryan — Prancha Ninja.
 9. Lu — Arranca-Dente.
 10. Lucila — Martelo da Justiça.
