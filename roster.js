@@ -16,7 +16,7 @@ window.FF_DATA = {
     {id:13,name:"Piti",alias:"Mestra da Tinta",desc:"Mulher de preto com tatuagens",power:"Tatuagens Vivas",kind:"projectile",color:"#da86ff",icon:"🐉",force:88,speed:77,guard:79,sprite:[3,904,18,354,698]},
     {id:14,name:"Neusa",alias:"Rainha do Positivo",desc:"Preto, cabelo preso",power:"Golpe da Faixa Preta",kind:"burst",color:"#f9ac75",icon:"🥋",force:81,speed:84,guard:80,sprite:[3,1349,13,338,704]},
     {id:15,name:"Xande",alias:"Sorriso Invencível",desc:"Camiseta cinza e bermuda rosa",power:"Caminhão na Pista",kind:"dash",color:"#ff9a3d",icon:"🚚",force:85,speed:88,guard:75,sprite:[3,1759,10,382,713]},
-    {id:16,name:"Yo",alias:"Mestre da Sabedoria",desc:"Camiseta verde",power:"Escudo do Mestre",kind:"shield",color:"#60e6bc",icon:"✦",force:76,speed:70,guard:99,sprite:[4,269,10,526,877]},
+    {id:16,name:"Yo",alias:"Mestre da Sabedoria",desc:"Camiseta verde",power:"Campeonato de Pesca",kind:"shield",color:"#60e6bc",icon:"🏆",force:76,speed:70,guard:99,sprite:[4,269,10,526,877]},
     {id:17,name:"Gordinho",alias:"Mestre do Improviso",desc:"Camiseta azul-clara e barba",power:"Chinelada Voadora",kind:"projectile",color:"#ffca65",icon:"🩴",force:93,speed:69,guard:84,sprite:[4,952,26,553,861]},
     {id:19,name:"Cau",alias:"Rainha das Esferas",desc:"Óculos escuros, camiseta cinza",power:"Chuva de Cupcakes",kind:"projectile",color:"#ff9dbd",icon:"🧁",force:84,speed:83,guard:78,sprite:[5,102,14,378,710]},
     {id:20,name:"Matheus",alias:"Mestre do Sinal",desc:"Boné preto e camiseta verde",power:"Ataque Wi-Fi",kind:"freeze",effectLabel:"SEM SINAL!",projectileSpeed:690,color:"#60e5be",icon:"📶",force:81,speed:91,guard:74,sprite:[5,610,4,405,720]},

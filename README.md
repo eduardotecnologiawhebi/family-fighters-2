@@ -8,6 +8,7 @@ Jogo de luta da família para navegador, sem instalação. Evolução do Family 
 - **Lu dentista:** arranca um dentão com o alicate. **Lucila advogada:** martelo da justiça e carimbo de CULPADO!
 - **Cau chef:** arremessa cupcakes. **Ryan da calistenia:** três barras e ataque na prancha. **Xande engenheiro:** chama um caminhão.
 - **Bia cheerleader:** é arremessada e mergulha no adversário. **Isabella:** solta o pinscher e a cachorrinha. **Márcio motoqueiro:** empina a moto.
+- **Yo pescador competitivo:** põe o chapéu, fisga um tucunaré gigante, joga no adversário e ainda mede o peixe.
 - **Marcelo pescador:** no Superanzol ele lança a vara, fisga e puxa o adversário. Se errar, pesca só uma sardinha.
 - **Neusa faixa preta:** cumprimento, pose da garça, golpe com KIAI! e tábua quebrada na vitória.
 - **Cachorrinha do Marquinho:** acompanha a luta, corre no Superlatido Sônico e comemora com ele.
@@ -56,7 +57,7 @@ As artes foram geradas a partir de fotos da família; `assets/matheus-vitoria.we
 13. Piti — Tatuagens Vivas.
 14. Neusa — Golpe da Faixa Preta.
 15. Xande — Caminhão na Pista.
-16. Yo — Escudo do Mestre.
+16. Yo — Campeonato de Pesca.
 17. Gordinho — Chinelada Voadora.
 18. **Ajudante surpresa.** Personagem especial de homenagem e apoio, revelado somente quando alguém aciona Ajuda. Não ataca, não recebe dano nem é derrotado. Protege e recupera vida uma vez por rodada.
 
