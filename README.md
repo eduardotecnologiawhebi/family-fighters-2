@@ -3,7 +3,11 @@
 Jogo de luta da família para navegador, sem instalação. Evolução do Family Fighters 3.5.
 
 ## Novidades
-- **Poses novas para os 21 lutadores** (24 a 32 cada, 536 no total, mais 8 da cachorrinha).
+- **Poses novas para os 21 lutadores**, com golpes e poderes próprios.
+- **Gordinho:** luta com a caneca de chopp na mão. Quando está perdendo, apela e começa a jogar chinelos.
+- **Lu dentista:** arranca um dentão com o alicate. **Lucila advogada:** martelo da justiça e carimbo de CULPADO!
+- **Cau chef:** arremessa cupcakes. **Ryan da calistenia:** três barras e ataque na prancha. **Xande engenheiro:** chama um caminhão.
+- **Bia cheerleader:** é arremessada e mergulha no adversário. **Isabella:** solta o pinscher e a cachorrinha. **Márcio motoqueiro:** empina a moto.
 - **Marcelo pescador:** no Superanzol ele lança a vara, fisga e puxa o adversário. Se errar, pesca só uma sardinha.
 - **Neusa faixa preta:** cumprimento, pose da garça, golpe com KIAI! e tábua quebrada na vitória.
 - **Cachorrinha do Marquinho:** acompanha a luta, corre no Superlatido Sônico e comemora com ele.
@@ -38,25 +42,25 @@ As artes foram geradas a partir de fotos da família; `assets/matheus-vitoria.we
 
 ## Elenco e poderes
 1. Claudio — Transformação Capilar (cabeleira, força e velocidade aumentadas temporariamente). Quando vence Ryan, uma cena exclusiva mostra Ryan chamando “Mamãe!”, Lucila entrando e dando um soco cômico em Claudio; o resultado da luta não muda. A fala usa a voz genérica do dispositivo, se disponível, e sempre aparece na tela.
-2. Bia — Chutes Supersônicos.
-3. Isabella — Pane no Sistema.
-4. Márcio — Tornado de Chinelos.
+2. Bia — Arremesso da Torcida.
+3. Isabella — Matilha Furiosa.
+4. Márcio — Empinada Turbo.
 5. Hanako — Chinelada Interdimensional.
 6. Thata — Explosão de Bolo.
 7. Miharu — Furacão de Flores.
-8. Ryan — Multiplicação Ninja.
-9. Lu — Tsunami Azul.
-10. Lucila — Tornado do Vestido.
+8. Ryan — Prancha Ninja.
+9. Lu — Arranca-Dente.
+10. Lucila — Martelo da Justiça.
 11. Marquinho — Superlatido Sônico (o cachorro aparece ao lado, sem receber ataques).
 12. Batchan — Poder Ancestral. Ao vencer, chama os demais lutadores disponíveis todos ao mesmo tempo, em uma multidão, para a finalização cômica Mutirão da Batchan, sem o ajudante surpresa.
 13. Piti — Tatuagens Vivas.
-14. Neusa — Risada Supersônica.
-15. Xande — Combo do Sorriso.
+14. Neusa — Golpe da Faixa Preta.
+15. Xande — Caminhão na Pista.
 16. Yo — Escudo do Mestre.
-17. Gordinho — Onda da Gambiarra.
+17. Gordinho — Chinelada Voadora.
 18. **Ajudante surpresa.** Personagem especial de homenagem e apoio, revelado somente quando alguém aciona Ajuda. Não ataca, não recebe dano nem é derrotado. Protege e recupera vida uma vez por rodada.
 
-19. Cau — Esferas Explosivas.
+19. Cau — Chuva de Cupcakes.
 20. Matheus — Ataque Wi-Fi. Ao vencer a partida, aparece sua foto com a comemoração exclusiva **CHAMA!**.
 21. Marcelo — Superanzol.
 22. Luana — Olhar Hipnótico.
