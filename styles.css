@@ -56,3 +56,73 @@ dialog{color:var(--white);border:1px solid #455168;border-radius:13px;background
 @media(max-width:760px){.overlay.matheus-win{padding:4px}.overlay.matheus-win .dialog-card{width:32%;padding:5px;gap:3px}.overlay.matheus-win .dialog-card h2{font-size:12px}.overlay.matheus-win .dialog-card p{font-size:8px;margin:0}.overlay.matheus-win .dialog-card .outline{font-size:9px;padding:4px}}
 
 .fighter-card .newtag{position:absolute;top:21px;left:6px;z-index:2;padding:1px 4px;border-radius:4px;background:#ffc75c;color:#1a1408;font:900 7px/1.4 Arial,sans-serif;letter-spacing:.06em}
+
+/* ===== Luta em tela inteira: nada rola e nada é cortado ===== */
+.smallButton svg,.outline svg{vertical-align:-3px}.smallButton.install{border-color:var(--gold);color:var(--gold)}
+#soundBtn2.off{opacity:.45;text-decoration:line-through}
+body.in-battle{position:fixed;inset:0;overflow:hidden;min-height:0;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.in-battle .topbar,body.in-battle footer{display:none}
+body.in-battle main{width:100%;max-width:none;margin:0;min-height:0;height:100vh;height:100dvh;flex:none;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+body.in-battle .battle{max-width:none;margin:0;height:100%;display:grid;gap:7px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+.battle-bar{margin:0}.bar-side{display:flex;gap:6px}.battle-bar .outline{min-height:38px;padding:7px 13px}
+.stage-cell{min-width:0;min-height:0;overflow:hidden;display:grid;place-items:center;position:relative}
+.stage-cell .game-viewport{max-height:none;margin:0;aspect-ratio:auto;border:0;border-radius:10px;box-shadow:none}
+.stage-cell .game-viewport canvas{width:100%;height:100%;aspect-ratio:auto}
+#gameCanvas:focus{outline:none}
+body:not(.duo-battle) .controls-cell .simple-label{display:none}
+.controls-cell{min-width:0;min-height:0;display:flex;flex-direction:column;gap:7px}
+.controls-cell .controls-bar,.controls-cell .simple-controls{margin:0}
+.controls-cell .simple-controls{flex:1;min-height:0}
+.controls-cell .simple-buttons button{min-height:clamp(50px,8.5vh,72px)}
+@media(max-height:760px){.simple-tip{display:none}}
+/* Vertical: arena mais alta, com a câmera perto, e botões grandes embaixo */
+@media(orientation:portrait){
+ body.in-battle .battle{grid-template-rows:auto minmax(0,1fr) max(184px,calc(100vh - 60px - 122vw));grid-template-rows:auto minmax(0,1fr) max(184px,calc(100dvh - 60px - 122vw))}
+ .battle-bar{gap:4px}.battle-bar .outline{padding:7px 11px}
+ .simple-tip{display:none}
+ .controls-cell .simple-player{display:flex;flex-direction:column;min-height:0}
+ .controls-cell .simple-buttons{flex:1;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+ .controls-cell .simple-buttons button{min-height:0}
+ .controls-cell .simple-label{margin-bottom:5px}
+ .controls-cell .simple-buttons strong{font-size:clamp(12px,4vw,24px)}
+ body.duo-battle .controls-cell .simple-buttons strong{font-size:clamp(10px,2.9vw,20px)}
+ .controls-cell .controls-bar{flex:1;min-height:0;align-items:stretch;padding:7px}
+ .controls-cell .control-caption,.controls-cell .p2touch>span{display:none}
+ .controls-cell .control-group{flex:1;align-items:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px}
+ .controls-cell .control-group.dpad,.controls-cell .p2touch .control-group:first-child{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .controls-cell .control-group.dpad button:nth-child(4),.controls-cell .p2touch .control-group:first-child button:nth-child(4){grid-column:1/-1}
+ .controls-cell .control-group button{width:auto;min-width:0;height:auto;min-height:0}
+}
+@media(max-width:560px){.battle-bar .outline span{display:none}.battle-bar .outline{min-width:44px}}
+/* Celular deitado: botões nas laterais, onde ficam os polegares */
+@media(orientation:landscape) and (max-height:560px),(min-aspect-ratio:19/10){
+ body.in-battle main{padding-top:4px;padding-bottom:max(4px,env(safe-area-inset-bottom))}
+ body.in-battle .battle,body.in-battle.simple-battle .battle,body.in-battle.simple-battle.duo-battle .battle{height:100%;gap:5px 7px;grid-template-columns:clamp(96px,14vw,170px) minmax(0,1fr) clamp(96px,14vw,170px);grid-template-rows:auto repeat(4,minmax(0,1fr))}
+ .battle-bar,.controls-cell{display:contents}#roundText{display:none}
+ .bar-side{display:grid;grid-template-columns:1fr 1fr;gap:5px}.bar-l{grid-column:1;grid-row:1}.bar-r{grid-column:3;grid-row:1}
+ .bar-r button[hidden]+button{grid-column:1/-1}
+ .battle-bar .outline{padding:0;min-width:0;min-height:36px}.battle-bar .outline span{display:none}
+ .stage-cell{grid-column:2;grid-row:1/-1}
+ body.simple-battle .stage-cell .game-viewport,body.simple-battle.duo-battle .stage-cell .game-viewport{max-height:none;max-width:none}
+ body.simple-battle .controls-cell .simple-controls:not([hidden]),.simple-p1,.simple-p1 .simple-buttons{display:contents}
+ .simple-label{display:none!important}
+ body.simple-battle .controls-cell .simple-buttons button{min-height:0}
+ body.simple-battle .controls-cell .simple-buttons strong{font-size:clamp(11px,1.7vw,16px)}
+ .simple-p1 .simple-guardian{grid-column:1;grid-row:2/4}.simple-p1 .simple-block{grid-column:1;grid-row:4/6}
+ .simple-p1 .simple-power{grid-column:3;grid-row:2/4}.simple-p1 .simple-attack{grid-column:3;grid-row:4/6}
+ .simple-tip{display:none}
+ .controls-cell .simple-buttons button{height:min(100%,230px)}.simple-p1 .simple-guardian,.simple-p1 .simple-power{align-self:end}.simple-p1 .simple-block,.simple-p1 .simple-attack{align-self:start}
+ .duo-battle .controls-cell .simple-buttons button{align-self:center}
+ #classicControls .dpad,#classicControls .actions{height:min(100%,480px);align-self:center}
+ .duo-battle .simple-p1 .simple-guardian{grid-row:2}.duo-battle .simple-p1 .simple-block{grid-row:3}
+ .duo-battle .simple-p1 .simple-power{grid-column:1;grid-row:4}.duo-battle .simple-p1 .simple-attack{grid-column:1;grid-row:5}
+ .simple-p2:not([hidden]),.simple-p2 .simple-buttons{display:contents!important}
+ .simple-p2 .simple-guardian{grid-column:3;grid-row:2}.simple-p2 .simple-block{grid-column:3;grid-row:3}
+ .simple-p2 .simple-power{grid-column:3;grid-row:4}.simple-p2 .simple-attack{grid-column:3;grid-row:5}
+ #classicControls:not([hidden]){display:contents}.control-caption,.p2touch>span{display:none}
+ .controls-cell .control-group{align-items:stretch;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:5px;min-height:0}
+ .controls-cell .control-group button{width:auto;min-width:0;height:auto;min-height:0}
+ #classicControls .dpad{grid-column:1;grid-row:2/6}#classicControls .actions{grid-column:3;grid-row:2/6}
+ .duo-battle #classicControls .dpad{grid-row:2/4}.duo-battle #classicControls .actions{grid-column:1;grid-row:4/6}
+ #p2Touch:not([hidden]){align-self:stretch;grid-column:3;grid-row:2/6;align-items:stretch;justify-content:stretch;grid-template-columns:minmax(0,1fr);display:grid;grid-template-rows:1fr 1fr;gap:5px;padding:0;border:0;background:none}
+}

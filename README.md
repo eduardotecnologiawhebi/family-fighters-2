@@ -12,6 +12,9 @@ Jogo de luta da família para navegador, sem instalação. Evolução do Family 
 - Cenário vivo: fogo, fumaça, luzes e pétalas.
 - **Batchan não perde por nocaute:** ela cai, tira um cochilo e volta dançando. Para vencer o round, derrube-a pelo menos uma vez e resista até o tempo acabar.
 
+## Tela cheia e instalação
+A luta ocupa a tela inteira em qualquer formato, vertical ou horizontal, sem cortar lutadores nem botões. O botão **Tela cheia** esconde a barra do navegador; **Instalar** cria um ícone do jogo no aparelho (no iPhone, pelo menu Compartilhar).
+
 ## Controles
 | Ação | Jogador 1 | Jogador 2 |
 | --- | --- | --- |

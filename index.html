@@ -5,12 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10141c">
 <title>Family Fighters 2</title>
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icone-192.png"><link rel="apple-touch-icon" href="assets/icone-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Family Fighters">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <header class="topbar">
 <a class="brand" href="./" aria-label="Family Fighters"><span class="brand-stamp">FF</span><span>FAMILY <b>FIGHTERS 2</b></span></a>
-<div class="toolbar"><button id="soundToggle" class="smallButton" title="Ativar ou desativar som" aria-label="Som">♪ <span>Som</span></button><button id="helpBtn" class="smallButton" aria-label="Ver controles">? <span>Controles</span></button></div>
+<div class="toolbar"><button id="installBtn" class="smallButton install" hidden aria-label="Instalar o jogo">⤓ <span>Instalar</span></button><button id="fullBtn" class="smallButton" aria-label="Tela cheia"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> <span>Tela cheia</span></button><button id="soundToggle" class="smallButton" title="Ativar ou desativar som" aria-label="Som">♪ <span>Som</span></button><button id="helpBtn" class="smallButton" aria-label="Ver controles">? <span>Controles</span></button></div>
 </header>
 <main>
 <section id="selection" class="selection">
@@ -44,10 +48,12 @@
 </div>
 </section>
 <section id="battle" class="battle" hidden>
-<div class="battle-bar"><button id="backBtn" class="outline">‹ Personagens</button><div id="roundText">ROUND 1</div><button id="pauseBtn" class="outline">Ⅱ Pausar</button></div>
-<div class="game-viewport"><canvas id="gameCanvas" width="1280" height="720" aria-label="Arena de combate" tabindex="0"></canvas>
+<div class="battle-bar"><div class="bar-side bar-l"><button id="backBtn" class="outline" aria-label="Voltar aos personagens">‹ <span>Personagens</span></button><button id="soundBtn2" class="outline" aria-label="Ligar ou desligar o som">♪</button></div><div id="roundText">ROUND 1</div><div class="bar-side bar-r"><button id="fullBtn2" class="outline" aria-label="Tela cheia"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="pauseBtn" class="outline" aria-label="Pausar">Ⅱ <span>Pausar</span></button></div></div>
+<div id="stageCell" class="stage-cell"><div class="game-viewport"><canvas id="gameCanvas" width="1280" height="720" aria-label="Arena de combate" tabindex="0"></canvas>
 <div id="pauseOverlay" class="overlay" hidden><div class="dialog-card"><h2 id="overlayTitle">Pausa</h2><p id="overlayMessage"></p><button id="resumeBtn" class="fight-button">Continuar</button><button id="rematchBtn" class="outline">Revanche</button><button id="chooseBtn" class="outline">Escolher personagens</button></div></div>
 </div>
+</div>
+<div class="controls-cell">
 <div id="classicControls" class="controls-bar" hidden><div class="control-group dpad"><button data-key="a" aria-label="Esquerda">◀</button><button data-key="w" aria-label="Pular">▲</button><button data-key="d" aria-label="Direita">▶</button><button data-key="s" aria-label="Defender">▼<small>DEF</small></button></div><div class="control-caption"><span>Controles de combate</span><small>Teclado ou toque</small></div><div class="control-group actions"><button data-key="j" class="attack">J<small>SOCO</small></button><button data-key="k" class="attack">K<small>CHUTE</small></button><button data-key="l" class="special">L<small>PODER</small></button><button data-key="i" class="guard">I<small>AJUDA</small></button></div></div>
 <div id="p2Touch" class="controls-bar p2touch" hidden><div class="control-group"><button data-key="arrowleft">◀</button><button data-key="arrowup">▲</button><button data-key="arrowright">▶</button><button data-key="arrowdown">▼</button></div><span>Jogador 2</span><div class="control-group"><button data-key="b">B<small>SOCO</small></button><button data-key="n">N<small>CHUTE</small></button><button data-key="m">M<small>PODER</small></button><button data-key="h">H<small>AJUDA</small></button></div></div>
 <div id="simpleControls" class="simple-controls">
@@ -55,11 +61,13 @@
  <div id="simpleP2" class="simple-player simple-p2" hidden><div class="simple-label"><b id="simpleName2">JOGADOR 2</b><span> Ataque automático</span></div><div class="simple-buttons"><button data-key="enter" class="simple-attack"><strong>ATACAR</strong><small>Enter</small></button><button id="powerButton2" data-key="m" class="simple-power"><strong>PODER</strong><small id="powerLabel2">M · Pronto!</small></button><button data-key="arrowdown" class="simple-block"><strong>DEFENDER</strong><small>↓ · Segure</small></button><button id="guardianButton2" data-key="h" class="simple-guardian"><strong>AJUDA</strong><small id="guardianLabel2">H · Surpresa</small></button></div></div>
  <p class="simple-tip">Toque em ATACAR para se aproximar e golpear. Segure para repetir.</p>
 </div>
+</div>
 </section>
 </main>
 <footer>FAMILY FIGHTERS 2 <span>·</span> Uma brincadeira em família</footer>
 <dialog id="namesDialog"><div class="dialog-header"><h2>Identificar lutadores</h2><button class="close" id="closeNames" aria-label="Fechar">×</button></div><p>Os nomes ficam salvos neste navegador. Você pode exportar uma lista para incluir os nomes definitivos no jogo.</p><div id="nameFields"></div><div class="dialog-actions"><button id="exportNames" class="outline">Exportar nomes</button><button id="saveNames" class="fight-button">Salvar nomes</button></div></dialog>
 <dialog id="helpDialog"><div class="dialog-header"><h2>Como jogar</h2><button class="close" id="closeHelp" aria-label="Fechar">×</button></div><p><strong>Modo simples:</strong> toque em ATACAR para caminhar até o adversário e golpear automaticamente. O poder começa disponível. A ajuda especial protege e recupera vida, uma vez por rodada.</p><table><thead><tr><th>Modo simples</th><th>Jogador 1</th><th>Jogador 2</th></tr></thead><tbody><tr><td>Atacar</td><td>Espaço</td><td>Enter</td></tr><tr><td>Defender</td><td>S (segure)</td><td>↓ (segure)</td></tr><tr><td>Poder</td><td>L</td><td>M</td></tr><tr><td>Ajuda especial</td><td>I</td><td>H</td></tr></tbody></table><p><strong>Modo clássico (opcional)</strong></p><table><thead><tr><th>Ação</th><th>Jogador 1</th><th>Jogador 2</th></tr></thead><tbody><tr><td>Andar</td><td>A / D</td><td>← / →</td></tr><tr><td>Pular</td><td>W</td><td>↑</td></tr><tr><td>Defender</td><td>S</td><td>↓</td></tr><tr><td>Soco</td><td>J</td><td>B</td></tr><tr><td>Chute</td><td>K</td><td>N</td></tr><tr><td>Especial</td><td>L</td><td>M</td></tr><tr><td>Ajuda especial</td><td>I</td><td>H</td></tr></tbody></table><p><strong>Golpes novos</strong></p><table><tbody><tr><td>Combo de 3 (termina em gancho)</td><td>J J J</td><td>B B B</td></tr><tr><td>Rasteira</td><td>S + K</td><td>↓ + N</td></tr><tr><td>Arremesso (de perto)</td><td>S + J</td><td>↓ + B</td></tr><tr><td>Voadora</td><td>W, depois K</td><td>↑, depois N</td></tr></tbody></table><p>No modo simples, ATACAR alterna esses golpes sozinho. DEFENDER + ATACAR faz arremesso ou rasteira.</p><p>Encha a barra de poder atacando ou defendendo. A ajuda especial pode proteger e recuperar energia uma vez por rodada. Vença dois rounds para ganhar o torneio.</p><button id="helpOk" class="fight-button">Entendi</button></dialog>
-<script src="roster.js?v=7"></script><script src="anim.js?v=3"></script><script src="game.js?v=22"></script>
+<dialog id="installDialog"><div class="dialog-header"><h2>Instalar no iPhone ou iPad</h2><button class="close" id="closeInstall" aria-label="Fechar">×</button></div><p>1. Toque no botão <strong>Compartilhar</strong> do navegador (o quadrado com a seta para cima).</p><p>2. Escolha <strong>Adicionar à Tela de Início</strong>.</p><p>3. Abra o jogo pelo ícone novo: ele abre sem a barra do navegador.</p><button id="installOk" class="fight-button">Entendi</button></dialog>
+<script src="roster.js?v=7"></script><script src="anim.js?v=3"></script><script src="game.js?v=23"></script>
 </body>
 </html>
