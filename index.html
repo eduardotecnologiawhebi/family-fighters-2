@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10141c">
+<title>Family Fighters 2</title>
+<link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="./" aria-label="Family Fighters"><span class="brand-stamp">FF</span><span>FAMILY <b>FIGHTERS 2</b></span></a>
+<div class="toolbar"><button id="soundToggle" class="smallButton" title="Ativar ou desativar som" aria-label="Som">♪ <span>Som</span></button><button id="helpBtn" class="smallButton" aria-label="Ver controles">? <span>Controles</span></button></div>
+</header>
+<main>
+<section id="selection" class="selection">
+<div class="selection-head">
+<div><div class="overline"><i></i> TORNEIO DA FAMÍLIA</div><h1>Escolha seu lutador<span>.</span></h1></div>
+<button id="editBtn" class="outline">Editar nomes</button>
+</div>
+<div class="picklayout">
+<aside class="fighter-preview p1" id="preview1">
+<div class="preview-top"><span class="player-label"><i></i> JOGADOR 1</span><span class="pickstate">SELECIONADO</span></div>
+<div class="showcase"><canvas id="hero1" width="340" height="490" aria-label="Personagem escolhido"></canvas><div class="preview-num" id="number1"></div></div>
+<div class="preview-details"><p class="class-label" id="class1"></p><h2 id="name1"></h2><p class="power" id="power1"></p><div class="stats" id="stats1"></div></div>
+</aside>
+<div class="roster-area">
+<div class="roster-header"><span id="selectHint">Selecione o jogador 1</span><button id="switchPick" class="text-button">Escolher adversário ↔</button></div>
+<div id="roster" class="roster" aria-label="Elenco de lutadores"></div>
+<div class="guardian-card"><div class="guardian-mystery" aria-hidden="true">?</div><div><h3>Ajuda surpresa</h3><p>Durante a luta, uma ajuda especial protege e recupera vida uma vez por rodada.</p></div></div>
+</div>
+<aside class="fighter-preview p2" id="preview2">
+<div class="preview-top"><span class="player-label"><i></i> <span id="opponentLabel">COMPUTADOR</span></span></div>
+<div class="showcase"><canvas id="hero2" width="340" height="490" aria-label="Adversário escolhido"></canvas><div class="preview-num" id="number2"></div></div>
+<div class="preview-details"><p class="class-label" id="class2"></p><h2 id="name2"></h2><p class="power" id="power2"></p><div class="stats" id="stats2"></div></div>
+</aside>
+</div>
+<div class="matchbar">
+<div class="match-setting"><label>Modo</label><div class="segment"><button id="soloMode" class="active">Vs. CPU</button><button id="duoMode">2 jogadores</button></div></div>
+<div class="match-setting" id="difficultyBox"><label for="difficulty">Dificuldade</label><select id="difficulty"><option value="easy" selected>Fácil</option><option value="normal">Normal</option><option value="hard">Difícil</option></select></div>
+<div class="match-setting"><label for="controlMode">Controles</label><select id="controlMode"><option value="simple" selected>Simples (recomendado)</option><option value="classic">Clássico</option></select></div>
+<div class="match-setting"><label for="arenaSelect">Arena</label><select id="arenaSelect"><option value="patio">Quintal do churrasco</option><option value="night">Quintal à noite</option></select></div>
+<button id="startBtn" class="fight-button">LUTAR <span>→</span></button>
+</div>
+</section>
+<section id="battle" class="battle" hidden>
+<div class="battle-bar"><button id="backBtn" class="outline">‹ Personagens</button><div id="roundText">ROUND 1</div><button id="pauseBtn" class="outline">Ⅱ Pausar</button></div>
+<div class="game-viewport"><canvas id="gameCanvas" width="1280" height="720" aria-label="Arena de combate" tabindex="0"></canvas>
+<div id="pauseOverlay" class="overlay" hidden><div class="dialog-card"><h2 id="overlayTitle">Pausa</h2><p id="overlayMessage"></p><button id="resumeBtn" class="fight-button">Continuar</button><button id="rematchBtn" class="outline">Revanche</button><button id="chooseBtn" class="outline">Escolher personagens</button></div></div>
+</div>
+<div id="classicControls" class="controls-bar" hidden><div class="control-group dpad"><button data-key="a" aria-label="Esquerda">◀</button><button data-key="w" aria-label="Pular">▲</button><button data-key="d" aria-label="Direita">▶</button><button data-key="s" aria-label="Defender">▼<small>DEF</small></button></div><div class="control-caption"><span>Controles de combate</span><small>Teclado ou toque</small></div><div class="control-group actions"><button data-key="j" class="attack">J<small>SOCO</small></button><button data-key="k" class="attack">K<small>CHUTE</small></button><button data-key="l" class="special">L<small>PODER</small></button><button data-key="i" class="guard">I<small>AJUDA</small></button></div></div>
+<div id="p2Touch" class="controls-bar p2touch" hidden><div class="control-group"><button data-key="arrowleft">◀</button><button data-key="arrowup">▲</button><button data-key="arrowright">▶</button><button data-key="arrowdown">▼</button></div><span>Jogador 2</span><div class="control-group"><button data-key="b">B<small>SOCO</small></button><button data-key="n">N<small>CHUTE</small></button><button data-key="m">M<small>PODER</small></button><button data-key="h">H<small>AJUDA</small></button></div></div>
+<div id="simpleControls" class="simple-controls">
+ <div class="simple-player simple-p1"><div class="simple-label"><b id="simpleName1">JOGADOR 1</b><span id="simpleStatus1">Ataque automático</span></div><div class="simple-buttons"><button data-key=" " class="simple-attack"><strong>ATACAR</strong><small>Espaço</small></button><button id="powerButton1" data-key="l" class="simple-power"><strong>PODER</strong><small id="powerLabel1">L · Pronto!</small></button><button data-key="s" class="simple-block"><strong>DEFENDER</strong><small>S · Segure</small></button><button id="guardianButton1" data-key="i" class="simple-guardian"><strong>AJUDA</strong><small id="guardianLabel1">I · Surpresa</small></button></div></div>
+ <div id="simpleP2" class="simple-player simple-p2" hidden><div class="simple-label"><b id="simpleName2">JOGADOR 2</b><span> Ataque automático</span></div><div class="simple-buttons"><button data-key="enter" class="simple-attack"><strong>ATACAR</strong><small>Enter</small></button><button id="powerButton2" data-key="m" class="simple-power"><strong>PODER</strong><small id="powerLabel2">M · Pronto!</small></button><button data-key="arrowdown" class="simple-block"><strong>DEFENDER</strong><small>↓ · Segure</small></button><button id="guardianButton2" data-key="h" class="simple-guardian"><strong>AJUDA</strong><small id="guardianLabel2">H · Surpresa</small></button></div></div>
+ <p class="simple-tip">Toque em ATACAR para se aproximar e golpear. Segure para repetir.</p>
+</div>
+</section>
+</main>
+<footer>FAMILY FIGHTERS 2 <span>·</span> Uma brincadeira em família</footer>
+<dialog id="namesDialog"><div class="dialog-header"><h2>Identificar lutadores</h2><button class="close" id="closeNames" aria-label="Fechar">×</button></div><p>Os nomes ficam salvos neste navegador. Você pode exportar uma lista para incluir os nomes definitivos no jogo.</p><div id="nameFields"></div><div class="dialog-actions"><button id="exportNames" class="outline">Exportar nomes</button><button id="saveNames" class="fight-button">Salvar nomes</button></div></dialog>
+<dialog id="helpDialog"><div class="dialog-header"><h2>Como jogar</h2><button class="close" id="closeHelp" aria-label="Fechar">×</button></div><p><strong>Modo simples:</strong> toque em ATACAR para caminhar até o adversário e golpear automaticamente. O poder começa disponível. A ajuda especial protege e recupera vida, uma vez por rodada.</p><table><thead><tr><th>Modo simples</th><th>Jogador 1</th><th>Jogador 2</th></tr></thead><tbody><tr><td>Atacar</td><td>Espaço</td><td>Enter</td></tr><tr><td>Defender</td><td>S (segure)</td><td>↓ (segure)</td></tr><tr><td>Poder</td><td>L</td><td>M</td></tr><tr><td>Ajuda especial</td><td>I</td><td>H</td></tr></tbody></table><p><strong>Modo clássico (opcional)</strong></p><table><thead><tr><th>Ação</th><th>Jogador 1</th><th>Jogador 2</th></tr></thead><tbody><tr><td>Andar</td><td>A / D</td><td>← / →</td></tr><tr><td>Pular</td><td>W</td><td>↑</td></tr><tr><td>Defender</td><td>S</td><td>↓</td></tr><tr><td>Soco</td><td>J</td><td>B</td></tr><tr><td>Chute</td><td>K</td><td>N</td></tr><tr><td>Especial</td><td>L</td><td>M</td></tr><tr><td>Ajuda especial</td><td>I</td><td>H</td></tr></tbody></table><p><strong>Golpes novos</strong></p><table><tbody><tr><td>Combo de 3 (termina em gancho)</td><td>J J J</td><td>B B B</td></tr><tr><td>Rasteira</td><td>S + K</td><td>↓ + N</td></tr><tr><td>Arremesso (de perto)</td><td>S + J</td><td>↓ + B</td></tr><tr><td>Voadora</td><td>W, depois K</td><td>↑, depois N</td></tr></tbody></table><p>No modo simples, ATACAR alterna esses golpes sozinho. DEFENDER + ATACAR faz arremesso ou rasteira.</p><p>Encha a barra de poder atacando ou defendendo. A ajuda especial pode proteger e recuperar energia uma vez por rodada. Vença dois rounds para ganhar o torneio.</p><button id="helpOk" class="fight-button">Entendi</button></dialog>
+<script src="roster.js?v=5"></script><script src="anim.js?v=1"></script><script src="game.js?v=20"></script>
+</body>
+</html>
