@@ -3,7 +3,10 @@
 Jogo de luta da família para navegador, sem instalação. Evolução do Family Fighters 3.5.
 
 ## Novidades
-- **Poses novas** para Claudio, Bia, Isabella, Márcio, Hanako, Thata, Ryan, Lucila, Batchan, Xande e Gordinho (24 a 32 cada, 280 no total). Os outros lutadores ainda usam as 3 imagens da versão anterior.
+- **Poses novas para os 21 lutadores** (24 a 32 cada, 536 no total, mais 8 da cachorrinha).
+- **Marcelo pescador:** no Superanzol ele lança a vara, fisga e puxa o adversário. Se errar, pesca só uma sardinha.
+- **Neusa faixa preta:** cumprimento, pose da garça, golpe com KIAI! e tábua quebrada na vitória.
+- **Cachorrinha do Marquinho:** acompanha a luta, corre no Superlatido Sônico e comemora com ele.
 - Combo de 3 golpes com gancho, rasteira, voadora e arremesso; queda, quique e levantada.
 - Pausa no impacto, câmera com zoom, faíscas, poeira, rastros e sons novos.
 - Cenário vivo: fogo, fumaça, luzes e pétalas.
