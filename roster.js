@@ -13,7 +13,7 @@ window.FF_DATA = {
     {id:10,name:"Lucila",alias:"Dama do Tornado",desc:"Vestido longo estampado",power:"Martelo da Justiça",kind:"burst",color:"#dddcff",icon:"⚖",force:83,speed:74,guard:88,sprite:[2,1457,38,371,804]},
     {id:11,name:"Marquinho",alias:"Dupla Imbatível",desc:"Homem com cachorro",power:"Superlatido Sônico",kind:"dog",color:"#ffd17b",icon:"🐾",force:82,speed:76,guard:81,sprite:[3,27,14,328,704]},
     {id:12,name:"Batchan",alias:"Mestra Ancestral",desc:"Senhora de cabelo grisalho",power:"Poder Ancestral",kind:"freeze",color:"#d2a2ff",icon:"⌛",force:91,speed:65,guard:98,sprite:[3,523,41,304,674]},
-    {id:13,name:"Piti",alias:"Mestra da Tinta",desc:"Mulher de preto com tatuagens",power:"Tatuagens Vivas",kind:"projectile",color:"#da86ff",icon:"🐉",force:88,speed:77,guard:79,sprite:[3,904,18,354,698]},
+    {id:13,name:"Piti",alias:"Mestra da Tinta",desc:"Mulher de preto com tatuagens",power:"Sessão de Terapia",kind:"projectile",color:"#da86ff",icon:"🛋",force:88,speed:77,guard:79,sprite:[3,904,18,354,698]},
     {id:14,name:"Neusa",alias:"Rainha do Positivo",desc:"Preto, cabelo preso",power:"Golpe da Faixa Preta",kind:"burst",color:"#f9ac75",icon:"🥋",force:81,speed:84,guard:80,sprite:[3,1349,13,338,704]},
     {id:15,name:"Xande",alias:"Sorriso Invencível",desc:"Camiseta cinza e bermuda rosa",power:"Caminhão na Pista",kind:"dash",color:"#ff9a3d",icon:"🚚",force:85,speed:88,guard:75,sprite:[3,1759,10,382,713]},
     {id:16,name:"Yo",alias:"Mestre da Sabedoria",desc:"Camiseta verde",power:"Campeonato de Pesca",kind:"shield",color:"#60e6bc",icon:"🏆",force:76,speed:70,guard:99,sprite:[4,269,10,526,877]},
