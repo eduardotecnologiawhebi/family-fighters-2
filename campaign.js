@@ -1,7 +1,8 @@
 'use strict';
 // Family Fighters — campanha solo. Mantém o motor original para todos os modos.
 (() => {
-  const KEY = 'ff-campaign-v1', BOSS = 12;
+  const profile = document.querySelector('meta[name="ff-player-id"]')?.content;
+  const KEY = profile ? 'ff-campaign-v3:'+profile : 'ff-campaign-v1', BOSS = 12;
   const fighters = new Map(roster.map((f, i) => [f.id, { ...f, index: i }]));
   const orderFor = id => roster.filter(f => f.id !== id && f.id !== BOSS)
     .sort((a,b) => a.force+a.speed+a.guard-b.force-b.speed-b.guard || a.id-b.id)
@@ -29,9 +30,28 @@
     }
     localStorage.setItem(KEY,JSON.stringify(records));
   } catch { canSave = false; }
-  const save = () => {
+  const saveLocal = () => {
     try { localStorage.setItem(KEY,JSON.stringify(records)); canSave=true; }
     catch { canSave=false; }
+  };
+  let syncChain=Promise.resolve();
+  const request = async (path,method='GET',data) => {
+    const r=await fetch('/api/campaign'+path,{method,headers:{'Content-Type':'application/json'},...(data===undefined?{}:{body:JSON.stringify(data)})});
+    if(!r.ok)throw Error('Sincronização indisponível');
+    return r.json();
+  };
+  const enqueue = fn => {syncChain=syncChain.catch(()=>{}).then(fn).catch(()=>{});return syncChain};
+  const save = id => {
+    saveLocal();
+    if(profile&&records[id]){
+      const copy=JSON.parse(JSON.stringify(records[id]));
+      enqueue(async()=>{
+        const result=await request('/'+id,'PUT',copy);
+        if(records[id]&&result.campaign&&result.campaign.cursor>records[id].cursor){
+          records[id]=normalise(result.campaign,id);saveLocal();if(!session?.recorded&&!state)updateSelection();
+        }
+      });
+    }
   };
   const progress = id => records[id] || fresh(id);
   const name = id => displayName(roster[fighters.get(id).index]);
@@ -71,7 +91,7 @@
   // Confirma apenas se realmente vai apagar um progresso local.
   const resetDialog=create('dialog',{id:'campaignResetDialog'});
   const resetHeading=create('h2',{textContent:'Reiniciar campanha?'});
-  const resetText=create('p',{textContent:'As vitórias, a pontuação e o progresso deste lutador neste navegador serão apagados.'});
+  const resetText=create('p',{textContent:'As vitórias, a pontuação e o progresso deste lutador serão apagados deste perfil.'});
   const resetActions=create('div',{className:'dialog-actions'});
   const resetCancel=create('button',{type:'button',className:'outline',textContent:'Cancelar'});
   const resetConfirm=create('button',{type:'button',className:'fight-button',textContent:'Reiniciar'});
@@ -197,7 +217,7 @@
     syncPreview();
     const id=roster[selected[0]].id,run=progress(id);
     if(run.cursor>=run.order.length)return;
-    if(!records[id]){records[id]=run;save();}
+    if(!records[id]){records[id]=run;save(id);}
     session={fighter:id,opponent:run.order[run.cursor],cursor:run.cursor,recorded:false};
     resetOverlay();priorClick();
     $('roundText').textContent='LUTA '+(session.cursor+1)+'/'+run.order.length+' · ROUND 1';
@@ -215,7 +235,7 @@
       if(run.cursor===run.order.length)run.completedAt=Date.now();
     } else if(winner===1)run.losses++;
     else run.draws++;
-    records[session.fighter]=run;save();
+    records[session.fighter]=run;save(session.fighter);
   }
   finishRound = function(){
     originals.finishRound();
@@ -275,9 +295,28 @@
   };
   reset.onclick=()=>resetDialog.showModal();
   resetCancel.onclick=()=>resetDialog.close();
-  resetConfirm.onclick=()=>{
-    delete records[roster[selected[0]].id];save();resetDialog.close();updateSelection();
+  resetConfirm.onclick=async()=>{
+    const id=roster[selected[0]].id;
+    resetConfirm.disabled=true;
+    try{
+      if(profile){await syncChain;await request('/'+id,'DELETE')}
+      delete records[id];saveLocal();resetDialog.close();updateSelection();
+    }catch{resetText.textContent='Não foi possível reiniciar no servidor. Tente novamente.'}
+    finally{resetConfirm.disabled=false}
   };
   updateSelection();
+  if(profile)enqueue(async()=>{
+    const remote=await request('');
+    for(const item of remote.campaigns||[]){
+      const id=item.fighterId;if(id===BOSS||!fighters.has(id))continue;
+      const local=records[id],server=normalise(item,id);
+      if(!local||server.cursor>=local.cursor)records[id]=server;
+    }
+    saveLocal();
+    if(!session)updateSelection();
+    for(const id of Object.keys(records))if(!remote.campaigns.some(v=>v.fighterId===Number(id)&&v.cursor>=records[id].cursor)){
+      try{await request('/'+id,'PUT',records[id])}catch{}
+    }
+  });
   for(const b of [solo,duo,campaignButton])b.setAttribute('aria-pressed',String(b.classList.contains('active')));
 })();
