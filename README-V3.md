@@ -1,7 +1,7 @@
 # Family Fighters V3 — ambiente experimental
 Branch separada; a versão pública no GitHub Pages permanece inalterada.
 ## Cloudflare Workers Free
-- Worker exclusivo `family-fighters-v3` em workers.dev, sem alterar DNS.
+- Conta Cloudflare Family Fighters separada da conta padrão, plano Free. Worker exclusivo `family-fighters-v3` em workers.dev, sem alterar DNS.
 - D1 exclusivo `family-fighters-v3`. Aplicar schema.sql antes do primeiro login.
 - Durable Objects SQLite para WebSocket com hibernação.
 - Deploy da branch v3-campanha-multiplayer com wrangler, build.mjs.
