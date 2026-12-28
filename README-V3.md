@@ -1,16 +1,14 @@
-# Family Fighters V3 — ambiente experimental
-Branch separada; a versão pública no GitHub Pages permanece inalterada.
+# Family Fighters V3 — acesso familiar
+Branch separada `v3-acesso-simples`; as versões anteriores e o GitHub Pages continuam preservados.
 ## Cloudflare Workers Free
-- Conta Cloudflare Family Fighters separada da conta padrão, plano Free. Worker exclusivo `family-fighters-v3` em workers.dev, sem alterar DNS.
-- D1 exclusivo `family-fighters-v3`. Aplicar schema.sql antes do primeiro login.
-- Durable Objects SQLite para WebSocket com hibernação.
-- Deploy da branch v3-campanha-multiplayer com wrangler, build.mjs.
-- Configurar Worker Free; não ativar cobrança. Limites internos: 2 salas simultâneas, 12 novas salas/dia, duração de 20 minutos.
+- Conta e Worker exclusivos Family Fighters; D1 e Durable Objects SQLite exclusivos. Sem mudanças em DNS, cobrança ou outros serviços.
+- 2 salas simultâneas, 12 novas salas/dia.
+- O desafio direcionado vence após 1 hora; um alarme do Durable Object registra W.O. se o convidado autorizado não entrar. O prazo é estendido quando necessário para a luta após a entrada.
 ## Acesso
-Celular cadastrado + código individual entregue pelo administrador (não há SMS nem cadastro público). Códigos são armazenados como hash SHA-256 com prefixo ff3-access:. Sessões são revogadas ao bloquear ou gerar novo código. O primeiro administrador deve ser incluído diretamente no D1 com um código aleatório de 16 caracteres.
+Celular cadastrado + senha familiar configurada no perfil do administrador; sem SMS nem cadastro público. O administrador mantém seu código exclusivo. A senha nunca deve ser incluída no repositório. Os hashes são privados no D1. Alterar a senha revoga sessões dos jogadores comuns. Uma senha compartilhada não impede que um familiar que conheça o telefone de outro entre no seu perfil.
 ## Modos
-Campanha por lutador (20 adversários, última luta Batchan), progresso local por perfil e sincronização D1; ranking familiar. Luta online com simulação no aparelho anfitrião e retransmissão WebSocket, segundo jogador envia comandos. Ambos confirmam o resultado para pontuar. Não é um sistema competitivo antitrapaça; latência e estabilidade precisam de teste entre aparelhos.
-
+Campanha por lutador (20 adversários e Batchan no final), progresso local e D1; ranking familiar. Luta online com convite por link, login preservando o convite e início automático da primeira luta com ambos conectados. A vitória, derrota ou empate é registrada sem confirmação manual. O aparelho anfitrião informa o resultado; não é um sistema competitivo antitrapaça. Desconexão durante a partida cancela a luta sem registrar resultado. W.O. de ausência é contabilizado separadamente e no total do ranking.
 ## Implantação automática
-- A ramificação de produção do Worker é v3-campanha-multiplayer; previews de outras branches estão desativados.
-- Build: `test -f wrangler.jsonc && node build.mjs`; deploy: `npx wrangler deploy --config wrangler.jsonc`. A compilação inicial da main foi cancelada antes de publicar o jogo.
+- A ramificação de produção deve ser `v3-acesso-simples`. A V3 anterior permanece disponível para rollback.
+- Build: `test -f wrangler.jsonc && node build.mjs`; deploy: `npx wrangler deploy --config wrangler.jsonc`.
+- As tabelas adicionais family_settings e challenges são criadas automaticamente quando necessárias.
