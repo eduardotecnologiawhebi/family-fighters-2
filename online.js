@@ -50,7 +50,7 @@
   $('resumeBtn').after(confirm,reject);
   const loginNotice=()=>make('p',{textContent:'Este recurso está disponível na versão privada da Cloudflare.'});
   let me=null,ws=null,role=null,room=null,lobby=null,matchId=null,onlinePlaying=false,
-    awaiting=null,lastSend=0,cues=[],lastSnapshot=0,lastPhase='',lastRound=0,peerResult=null,leaving=false,guestTarget=null;
+    autoStartedRoom=null,awaiting=null,lastSend=0,cues=[],lastSnapshot=0,lastPhase='',lastRound=0,peerResult=null,leaving=false,guestTarget=null;
   const base={down,up,sfx,update,finishMatch,backToSelect,pauseGame,keepInView,updateSimpleStatus,loop};
   const originalRematch=$('rematchBtn').onclick;
   const originalChoose=$('chooseBtn').onclick;
@@ -76,26 +76,51 @@
     const message=make('p',{className:'ff-status',role:'status'});
     if(!ws||ws.readyState===WebSocket.CLOSED){
       const createF=field(lobbyBody,'Seu lutador',fighterSelect(roster[selected[0]].id));
+      const target=field(lobbyBody,'Desafiar familiar',make('select'));
+      target.append(make('option',{value:'',textContent:'Carregando familiares…'}));
       const codeField=field(lobbyBody,'Código da sala para entrar',make('input',{placeholder:'Ex.: AB23CD45',maxLength:8,autocomplete:'off',value:new URL(location.href).searchParams.get('room')||''}));
       const row=make('div',{className:'ff-row'});
       const create=addButton(row,'Criar sala',async()=>{
+        if(!target.value){status('Escolha um familiar cadastrado.',true);return}
         soundReady();create.disabled=join.disabled=true;
-        try{const r=await api('rooms','POST',{fighter:Number(createF.value),scheme:$('controlMode').value,stage:$('arenaSelect').value});connect(r.code,Number(createF.value))}catch(e){status(e.message,true);create.disabled=join.disabled=false}
+        try{const r=await api('rooms','POST',{target:target.value,fighter:Number(createF.value),scheme:$('controlMode').value,stage:$('arenaSelect').value});connect(r.code,Number(createF.value))}catch(e){status(e.message,true);create.disabled=join.disabled=false}
       },'fight-button');
       const join=addButton(row,'Entrar na sala',async()=>{
         soundReady();const code=codeField.value.trim().toUpperCase();if(!/^[A-Z2-9]{8}$/.test(code)){status('Digite um código válido de 8 caracteres.',true);return}
         create.disabled=join.disabled=true;
-        try{const info=await api('room/'+code);const f=Number(createF.value);connect(code,f===info.hostFighter?roster.find(x=>x.id!==f).id:f)}catch(e){status(e.message,true);create.disabled=join.disabled=false}
+        try{const info=await api('room/'+code);const f=Number(createF.value);connect(code,info.host?info.hostFighter:f===info.hostFighter?roster.find(x=>x.id!==f).id:f)}catch(e){status(e.message,true);create.disabled=join.disabled=false}
       });
-      lobbyBody.append(row,make('p',{textContent:'Salas privadas para duas pessoas. Compartilhe o código com outro familiar autorizado. As salas expiram em 20 minutos.'}),message);return;
+      const pending=make('div',{className:'ff-online-content'});
+      lobbyBody.append(row,make('p',{textContent:'Envie o convite ao familiar escolhido. Ele terá 1 hora para entrar; depois, será registrado W.O. Não precisa ficar com o jogo aberto.'}),pending,message);
+      api('players').then(({players})=>{
+        target.replaceChildren(make('option',{value:'',textContent:players.length?'Escolha o familiar':'Nenhum outro jogador cadastrado'}));
+        for(const p of players)target.append(make('option',{value:p.id,textContent:p.name}));
+      }).catch(e=>{target.replaceChildren(make('option',{value:'',textContent:'Não foi possível carregar'}));status(e.message,true)});
+      api('challenges').then(({challenges})=>{
+        if(!challenges.length)return;
+        pending.append(make('h3',{textContent:'Desafios pendentes'}));
+        for(const c of challenges){
+          const box=make('div',{className:'ff-admin-player'});
+          box.append(make('strong',{textContent:c.host+' × '+c.guest}),make('small',{textContent:c.status==='pending'?'Aceitar até '+new Date(c.deadline).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'Desafio aceito'}));
+          addButton(box,'Entrar',()=>joinInvite(c.code));pending.append(box);
+        }
+      }).catch(()=>{});
+      return;
     }
     if(!lobby){lobbyBody.append(make('p',{textContent:'Conectando à sala…'}),message);return}
     const code=make('div',{className:'ff-code',textContent:lobby.code});
     lobbyBody.append(code);
     const shareRow=make('div',{className:'ff-row'});
-    addButton(shareRow,'Copiar convite',async()=>{const u=new URL(location.origin+'/');u.searchParams.set('room',lobby.code);try{await navigator.clipboard.writeText(u.href);status('Convite copiado.')}catch{status('Código: '+lobby.code)}});
+    addButton(shareRow,'Compartilhar convite',async()=>{const u=new URL(location.origin+'/');u.searchParams.set('room',lobby.code);try{
+      if(navigator.share){await navigator.share({title:'Family Fighters',text:'Você foi desafiado! Entre em até 1 hora:',url:u.href});status('Convite compartilhado.')}
+      else{await navigator.clipboard.writeText(u.href);status('Link copiado. Envie pelo WhatsApp.')}
+    }catch(e){if(e.name==='AbortError')return;try{await navigator.clipboard.writeText(u.href);status('Link copiado.')}catch{status(u.href)}}});
     addButton(shareRow,'Encerrar sala',()=>{send({type:'close'});disconnect('Sala encerrada.')});
     lobbyBody.append(shareRow);
+    if(!lobby.players[1]){
+      const countdown=make('p',{className:'ff-status',id:'ffCountdown'});
+      lobbyBody.append(countdown);updateCountdown();
+    }
     const other=lobby.players[1-role],own=lobby.players[role];
     lobbyBody.append(make('p',{textContent:'Você: '+(own?.name||me?.name||'Jogador')+' · '+(role===0?'Anfitrião':'Convidado')}),
       make('p',{textContent:other?(other.name+' · '+(other.connected?'conectado':'desconectado')):'Aguardando outro familiar…'}));
@@ -106,10 +131,28 @@
       if(role===0){
         const start=addButton(lobbyBody,'Iniciar luta',()=>{soundReady();send({type:'start'})},'fight-button');
         start.disabled=!other?.connected||!other?.fighter||!own?.fighter||own.fighter===other.fighter;
-      }else lobbyBody.append(make('p',{textContent:'O anfitrião inicia quando ambos escolherem os lutadores.'}));
+        if(!start.disabled&&autoStartedRoom!==lobby.code){
+          const code=lobby.code;autoStartedRoom=code;
+          setTimeout(()=>{if(lobby?.code===code&&lobby.phase==='lobby'&&lobby.players.every(p=>p?.connected&&p?.fighter)&&lobby.players[0].fighter!==lobby.players[1].fighter)send({type:'start'});else if(autoStartedRoom===code)autoStartedRoom=null},800);
+        }
+      }else lobbyBody.append(make('p',{textContent:'A luta começa automaticamente quando os dois estiverem conectados.'}));
     }else if(lobby.phase==='playing')lobbyBody.append(make('p',{textContent:'Partida em andamento.'}));
     else if(lobby.phase==='confirm')lobbyBody.append(make('p',{textContent:'Aguardando confirmação do resultado.'}));
     lobbyBody.append(message);
+  }
+  function updateCountdown(){
+    const el=lobbyBody.querySelector('#ffCountdown');if(!el||!lobby)return;
+    const seconds=Math.max(0,Math.ceil(((lobby.deadline||lobby.expires)-Date.now())/1000));
+    el.textContent='Prazo para entrar: '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+  }
+  setInterval(updateCountdown,1000);
+  async function joinInvite(code){
+    if(ws&&ws.readyState<2)return;
+    openLobby();if(!/^[A-Z2-9]{8}$/.test(code)){status('Convite inválido.',true);return}
+    try{
+      const info=await api('room/'+code),f=roster[selected[0]].id;
+      connect(code,info.host?info.hostFighter:f===info.hostFighter?roster.find(x=>x.id!==f).id:f);
+    }catch(e){status(e.message,true)}
   }
   function connect(code,fighter){
     leaving=false;role=null;lobby=null;room=code;matchId=null;status('Conectando…');
@@ -131,13 +174,10 @@
     else if(v.type==='input'&&onlinePlaying&&role===0){const k=bind2[v.action];if(k)(v.down?base.down:base.up)(k)}
     else if(v.type==='snapshot'&&onlinePlaying&&role===1){receiveSnapshot(v)}
     else if(v.type==='result'&&onlinePlaying){
-      awaiting=v.id;peerResult=v;
-      if(role===1){const local=state?.wins||[];const agrees=local.length===2&&local.every((n,i)=>n===v.wins[i]);
-        if(!agrees){showResult('Resultado não conferido','A conexão não recebeu o placar final. Não confirme.');confirm.hidden=true;reject.hidden=false;}
-        else showResult(v.winner===-1?'Empate!':displayName(state.players[v.winner].data)+' venceu!','Placar '+v.wins.join(' × ')+' · Confirme para registrar no ranking.');
-      }else showResult(v.winner===-1?'Empate!':displayName(state.players[v.winner].data)+' venceu!','Aguardando confirmação do outro jogador.');
-    }else if(v.type==='recorded'){
-      awaiting=null;showResult(v.saved?'Resultado registrado!':'Resultado não registrado',v.saved?'A luta foi incluída no ranking familiar.':'O convidado não confirmou o placar.');
+      awaiting=null;peerResult=v;
+      showResult(v.winner===-1?'Empate!':displayName(state.players[v.winner].data)+' venceu!','Placar '+v.wins.join(' × ')+' · Registrando automaticamente…');
+    }else if(v.type==='recorded'&&onlinePlaying){
+      awaiting=null;showResult(v.winner===-1?'Empate!':displayName(state.players[v.winner].data)+' venceu!','Placar '+v.wins.join(' × ')+' · Resultado registrado no ranking.');
       $('rematchBtn').hidden=false;$('rematchBtn').textContent='Voltar à sala';
     }else if(v.type==='aborted'){
       endBattle();openLobby();status(v.reason,true);
@@ -242,7 +282,7 @@
     base.finishMatch(winner);
     if(onlinePlaying&&role===0){
       snapshot();send({type:'result',id:matchId,winner,wins:state.wins});
-      showResult(winner<0?'Empate!':displayName(state.players[winner].data)+' venceu!','Enviando resultado para confirmação…');
+      showResult(winner<0?'Empate!':displayName(state.players[winner].data)+' venceu!','Registrando resultado automaticamente…');
     }
   };
   function showResult(title,message){
@@ -250,7 +290,7 @@
     $('overlayTitle').textContent=title;$('overlayMessage').textContent=message;
     $('resumeBtn').hidden=true;$('pauseBtn').hidden=true;$('rematchBtn').hidden=true;
     $('chooseBtn').textContent='Sair da sala';
-    confirm.hidden=!(role===1&&awaiting&&peerResult&&state?.wins?.every((n,i)=>n===peerResult.wins[i]));reject.hidden=!(role===1&&awaiting);
+    confirm.hidden=reject.hidden=true;
   }
   confirm.onclick=()=>{send({type:'confirm',id:awaiting,accept:true});confirm.hidden=reject.hidden=true;$('overlayMessage').textContent='Registrando…'};
   reject.onclick=()=>{send({type:'confirm',id:awaiting,accept:false});confirm.hidden=reject.hidden=true};
@@ -284,7 +324,7 @@
     if(!profile){rankingBody.replaceChildren(loginNotice());return}
     try{
       const d=await api('ranking');rankingBody.replaceChildren();
-      rankingBody.append(make('h3',{textContent:'Multijogador online'}));table(rankingBody,['Jogador','V','D','E'],d.online.map(p=>[p.name,p.wins,p.losses,p.draws]));
+      rankingBody.append(make('h3',{textContent:'Multijogador online'}));table(rankingBody,['Jogador','V','D','E','V WO','D WO'],d.online.map(p=>[p.name,p.wins,p.losses,p.draws,p.wo_wins||0,p.wo_losses||0]));
       rankingBody.append(make('h3',{textContent:'Campanha'}));
       if(d.campaign.length)table(rankingBody,['Jogador','Progresso','Pontos','Concluídas'],d.campaign.map(p=>[p.name,p.progress+'/20',p.score,p.completed]));
       else rankingBody.append(make('p',{textContent:'Ainda não há campanhas registradas.'}));
@@ -301,12 +341,15 @@
   }
   async function renderAdmin(){
     const area=make('div',{className:'ff-online-content',id:'ffAdminPlayers'});accountBody.querySelector('#ffAdminPlayers')?.remove();accountBody.append(area);
+    const cfg=await api('admin/family-password');
+    const pass=field(area,cfg.configured?'Alterar senha da família':'Definir senha da família',make('input',{type:'password',maxLength:30,autocomplete:'new-password'}));
+    const msg=make('p',{className:'ff-status'});
+    addButton(area,'Salvar senha da família',async()=>{try{await api('admin/family-password','POST',{code:pass.value});await renderAdmin();}catch(e){msg.textContent=e.message}},'fight-button');
+    area.append(make('p',{textContent:cfg.configured?'Senha familiar configurada. A senha administrativa permanece separada.':'Defina a senha antes de cadastrar jogadores.'}));
     const name=field(area,'Nome do familiar',make('input',{maxLength:32}));
     const phone=field(area,'Celular com DDD',make('input',{inputMode:'tel',maxLength:20}));
-    const msg=make('p',{className:'ff-status'});
-    const codeText=(code)=>{msg.textContent='Código individual: '+code+' · Copie e envie apenas ao familiar.';const b=addButton(area,'Copiar código',()=>navigator.clipboard.writeText(code).catch(()=>{}));b.after(msg)};
-    addButton(area,'Cadastrar e gerar código',async()=>{try{const p=await api('admin/players','POST',{name:name.value,phone:phone.value});await renderAdmin();const m=accountBody.querySelector('#ffAdminPlayers');const message=make('p',{className:'ff-code',textContent:p.code});m.prepend(message);addButton(m,'Copiar novo código',()=>navigator.clipboard.writeText(p.code).catch(()=>{}));}catch(e){msg.textContent=e.message}},'fight-button');
-    area.append(msg);
+    const register=addButton(area,'Cadastrar familiar',async()=>{try{await api('admin/players','POST',{name:name.value,phone:phone.value});await renderAdmin()}catch(e){msg.textContent=e.message}},'fight-button');
+    register.disabled=!cfg.configured;area.append(msg);
     const {players}=await api('admin/players');
     for(const p of players){
       const box=make('div',{className:'ff-admin-player'});
@@ -314,12 +357,11 @@
       if(!p.admin){
         const row=make('div',{className:'ff-row'});
         addButton(row,p.active?'Bloquear':'Ativar',async()=>{try{await api('admin/players/'+p.id,'PATCH',{action:p.active?'block':'activate'});await renderAdmin()}catch(e){msg.textContent=e.message}});
-        addButton(row,'Novo código',async()=>{if(!window.confirm('Gerar novo código? O código e as sessões anteriores deixarão de funcionar.'))return;try{const r=await api('admin/players/'+p.id,'PATCH',{action:'rotate'});codeText(r.code)}catch(e){msg.textContent=e.message}});
         box.append(row);
       }
       area.append(box);
     }
   }
   onlineBtn.onclick=openLobby;rankingBtn.onclick=openRanking;accountBtn.onclick=openAccount;
-  if(profile){api('me').then(p=>{me=p;accountBtn.textContent=p.name}).catch(()=>{});if(new URL(location.href).searchParams.has('room'))openLobby()}
+  if(profile){api('me').then(p=>{me=p;accountBtn.textContent=p.name}).catch(()=>{});const roomCode=new URL(location.href).searchParams.get('room');if(roomCode)joinInvite(roomCode)}
 })();
