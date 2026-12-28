@@ -66,7 +66,15 @@
     if(value&&value!==excluded)select.value=String(value);
     return select;
   };
-  function openLobby(){
+  const normalName=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const playerAliases={eduardo:17,eduardosato:17,gordinho:17,yumi:3,claudia:19,machie:12,machiekoga:12,priscila:13,priscilai:13,luciana:9,lucianasato:9,yoshito:16,thais:6,thaisk:6,claudiolucila:1,lucilakoga:10,xandeoi:15,neusakoga:14};
+  const preferredFighter=(excluded=null)=>{
+    const n=normalName(me?.name),id=playerAliases[n]||roster.find(f=>normalName(f.name)===n)?.id||roster[selected[0]].id;
+    return id===excluded?roster.find(f=>f.id!==excluded).id:id;
+  };
+  const profileReady=profile?api('me').then(p=>{me=p;accountBtn.textContent=p.name;return p}).catch(()=>null):Promise.resolve(null);
+  async function openLobby(){
+    await profileReady;
     if(lobbyDialog.open)return;
     renderLobby();lobbyDialog.showModal();
   }
@@ -75,7 +83,7 @@
     if(!profile){lobbyBody.append(loginNotice());return}
     const message=make('p',{className:'ff-status',role:'status'});
     if(!ws||ws.readyState===WebSocket.CLOSED){
-      const createF=field(lobbyBody,'Seu lutador',fighterSelect(roster[selected[0]].id));
+      const createF=field(lobbyBody,'Seu lutador',fighterSelect(preferredFighter()));
       const target=field(lobbyBody,'Desafiar familiar',make('select'));
       target.append(make('option',{value:'',textContent:'Carregando familiares…'}));
       const codeField=field(lobbyBody,'Código da sala para entrar',make('input',{placeholder:'Ex.: AB23CD45',maxLength:8,autocomplete:'off',value:new URL(location.href).searchParams.get('room')||''}));
@@ -125,7 +133,7 @@
     lobbyBody.append(make('p',{textContent:'Você: '+(own?.name||me?.name||'Jogador')+' · '+(role===0?'Anfitrião':'Convidado')}),
       make('p',{textContent:other?(other.name+' · '+(other.connected?'conectado':'desconectado')):'Aguardando outro familiar…'}));
     if(lobby.phase==='lobby'){
-      const select=field(lobbyBody,'Escolha seu lutador',fighterSelect(own?.fighter||roster[selected[0]].id,other?.fighter));
+      const select=field(lobbyBody,'Escolha seu lutador',fighterSelect(own?.fighter||preferredFighter(other?.fighter),other?.fighter));
       select.onchange=()=>send({type:'select',fighter:Number(select.value)});
       if(!own?.fighter)send({type:'select',fighter:Number(select.value)});
       if(role===0){
@@ -148,9 +156,9 @@
   setInterval(updateCountdown,1000);
   async function joinInvite(code){
     if(ws&&ws.readyState<2)return;
-    openLobby();if(!/^[A-Z2-9]{8}$/.test(code)){status('Convite inválido.',true);return}
+    await openLobby();if(!/^[A-Z2-9]{8}$/.test(code)){status('Convite inválido.',true);return}
     try{
-      const info=await api('room/'+code),f=roster[selected[0]].id;
+      const info=await api('room/'+code),f=preferredFighter(info.host?null:info.hostFighter);
       connect(code,info.host?info.hostFighter:f===info.hostFighter?roster.find(x=>x.id!==f).id:f);
     }catch(e){status(e.message,true)}
   }
@@ -363,5 +371,5 @@
     }
   }
   onlineBtn.onclick=openLobby;rankingBtn.onclick=openRanking;accountBtn.onclick=openAccount;
-  if(profile){api('me').then(p=>{me=p;accountBtn.textContent=p.name}).catch(()=>{});const roomCode=new URL(location.href).searchParams.get('room');if(roomCode)joinInvite(roomCode)}
+  if(profile){const roomCode=new URL(location.href).searchParams.get('room');if(roomCode)joinInvite(roomCode)}
 })();
